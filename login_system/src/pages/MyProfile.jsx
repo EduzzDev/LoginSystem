@@ -46,7 +46,7 @@ import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined
 
 function MyProfile() {
   const navigate = useNavigate();
-  const { user, timeLogged } = useContext(AuthContext);
+  const { user, timeLogged, UserProfile } = useContext(AuthContext);
   const [profile, setProfile] = useState({
     name: user,
     email: "",
@@ -124,6 +124,7 @@ function MyProfile() {
   }
   async function updateProfile(formData) {
     const result = await updateUserProfile(formData);
+    await UserProfile();
     localStorage.setItem("userNome", profile.name);
     if (result?.urlImg) {
       localStorage.setItem("urlImg", result?.urlImg);
