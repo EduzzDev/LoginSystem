@@ -503,7 +503,7 @@ router.post("/logout", verificarAutenticacao, (req, res) => {
     }
 
     // Limpa o cookie do navegador
-    res.clearCookie("token");
+    res.clearCookie("token", { httpOnly: true, secure: true, sameSite: "none" });
     return res.json({ success: true, message: "You have successfully logged out!" });
 
   } catch (err) {
