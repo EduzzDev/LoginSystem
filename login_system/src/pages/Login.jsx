@@ -22,13 +22,17 @@ import {
   Button,
   Box,
 } from "@mui/material";
+import { useNotifications } from "../context/useNotifications";
+
 
 function Login() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [email, setEmail] = useState("");
   const [CurrentEmail, setCurrentEmail] = useState("");
   const [senha, setSenha] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { loadNotifications } = useNotifications();
+
 
   const navigate = useNavigate();
   const { Login } = useContext(AuthContext);
@@ -50,6 +54,7 @@ function Login() {
     try {
       const response = await loginUser({ email, senha });
       await Login(response.nome);
+      await loadNotifications();
       navigate("/dashboard");
       toast.dismiss(loadingToast);
       toast.success("Login successful!");

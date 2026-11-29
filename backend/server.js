@@ -260,7 +260,7 @@ app.post("/login", loginLimiter, async (req, res) => {
     const token = jwt.sign(
       { userId: user.id, jti: jti },
       process.env.JWT_SECRET, {
-      expiresIn: "5h",
+      expiresIn: "7d",
     });
     res.cookie("token", token, {
       httpOnly: true,
