@@ -74,15 +74,21 @@ function RecentNotifications() {
         return (
             <article className="  lg:w-155 flex flex-col
             text-fluid-base w-full " key={item.id}>
-                <div className=" flex flex-row gap-2.5 min-[380px]:p-4 sm:gap-x-4 p-2 sm:p-4.5
-                 lg:pl-3 lg:ml-4 items-center justify-evenly  text-fluid-base">
-                    <NotificationIcon className={`${style.color} w-15 `} size={28} />
-                    <h3 className="text-white text-fluid-base font-medium sm:tracking-wide">{item.title}</h3>
-                    <time className="text-[#A5A8B5] text-fluid-sm font-medium sm:tracking-wide" dateTime={item.created_at}>
-                        {formatDate(item.created_at)}
-                    </time>
-                    <h3 className={`  rounded-xl h-7 
-                     sm:px-2 py-0.5 px-1 text-[14px] tracking-widest
+                <div className="grid grid-cols-[minmax(0,1fr)_auto_auto]
+                 md:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)_auto]
+                 items-center gap-x-1 gap-y-2 p-2 min-[380px]:p-3 min-[370px]:gap-4 md:p-2.5 lg:p-4
+                 lg:pl-3 lg:ml-4 text-fluid-base">
+                    <div className="flex min-w-0 items-center gap-x-2">
+                        <NotificationIcon className={`${style.color} w-10 md:w-15 shrink-0`} size={28} />
+                        <h3 className="min-w-0 truncate text-white text-fluid-nav font-medium sm:tracking-wider">{item.title}</h3>
+                    </div>
+                    <div className="flex justify-end md:justify-start">
+                        <time className="whitespace-nowrap text-[#A5A8B5] text-xs md:text-fluid-base font-medium sm:tracking-wider" dateTime={item.created_at}>
+                            {formatDate(item.created_at)}
+                        </time>
+                    </div>
+                    <h3 className={`justify-self-end whitespace-nowrap rounded-xl h-7 
+                     sm:px-2 py-0.5 px-1 text-xs md:text-[14px] tracking-wide md:tracking-widest
                      font-medium ${style.color} ${style.background}`}>
                         {style.label}
                     </h3>

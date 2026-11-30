@@ -388,7 +388,7 @@ function Dashboard() {
               </div>
             </div>
           </article>
-          <section className="w-full h-86 min-[380px]:h-91 mb-22
+          <section className="w-full h-86 min-[300px]:h-62 mb-22
           min-[380px]:flex-row shrink  shadow-lg shadow-black
             bg-[#1B1D20] relative min-[360px]:left-3 max-[355px]:left-1  min-[420px]:left-4
           p-2.5 rounded-2xl">
