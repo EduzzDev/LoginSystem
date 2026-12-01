@@ -27,6 +27,7 @@ import {
   CircleHelp
 } from "lucide-react";
 import Drawer from "@mui/material/Drawer";
+import { useNotifications } from "../context/useNotifications";
 
 function ensureTaskIds(tasks) {
   return tasks.map((task) => ({
@@ -58,6 +59,7 @@ function markTaskNotified(tasks, taskId, date) {
 function Tasks() {
   const navigate = useNavigate();
   const { user, timeLogged, imgUser } = useContext(AuthContext);
+  const { loadNotifications } = useNotifications();
   const [showInput, setShowInput] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [moreOpen, setMoreOpen] = useState(false)
@@ -130,6 +132,7 @@ function Tasks() {
       }
       return currentTask;
     });
+
     setTasks(changeTask);
   }
   useEffect(() => {
@@ -153,7 +156,7 @@ function Tasks() {
             message: "Your task has expired as the expiry date has passed",
             type: "tasks",
           });
-
+          await loadNotifications();
           setTasks((currentTasks) =>
             markTaskNotified(currentTasks, task.id, task.date),
           );
@@ -166,7 +169,7 @@ function Tasks() {
     if (taskNotify.length > 0) {
       notify();
     }
-  }, [tasks]);
+  }, [tasks, loadNotifications]);
 
   function handleDateChange(newDate, index) {
     if (!newDate.trim()) {
@@ -484,7 +487,7 @@ function Tasks() {
               <NotificationBell />
               <div className="flex h-10 w-10 items-center justify-center">
                 <img className="h-8 w-8 -translate-y-0.5 rounded-full object-cover sm:h-9 sm:w-9 
-                           lg:translate-y-0" src={ imgUser || userImg} alt="Imagem do perfil" />
+                           lg:translate-y-0" src={imgUser || userImg} alt="Imagem do perfil" />
               </div>
             </div>
           </div>
