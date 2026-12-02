@@ -46,7 +46,12 @@ function formatDate(date) {
 
 function RecentNotifications() {
     const { notifications, loading } = useNotifications();
-    const recentNotifications = notifications.slice(0, 3);
+    const unreadFirstNotifications = notifications.toSorted(
+        (a, b) =>
+            Number(a.is_read) - Number(b.is_read)
+
+    );
+    const recentNotifications = unreadFirstNotifications.splice(0, 3);
 
     if (loading) return <p>Loading...</p>;
 

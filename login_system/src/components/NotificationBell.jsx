@@ -82,9 +82,12 @@ function NotificationBell() {
 
     const unreadCount = notifications.filter(item => item.is_read === 0);
 
-    const unreadFirstNotifications = [...notifications].sort((first, second) => first.is_read - second.is_read);
-    const currentRead = unreadFirstNotifications.filter((item) => item.is_read === 1)
-    const unRead = unreadFirstNotifications.filter((item) => item.is_read === 0)
+    const unreadFirstNotifications = 
+    [...notifications].sort((first, second) => first.is_read - second.is_read);
+    const currentRead = 
+    unreadFirstNotifications.filter((item) => item.is_read === 1)
+    const unRead = 
+    unreadFirstNotifications.filter((item) => item.is_read === 0)
     return (
         <div className="relative flex shrink-0 items-center lg:translate-y-0.5  ">
             <button

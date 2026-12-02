@@ -203,13 +203,14 @@ function Security() {
                 <p className="text-sm text-gray-400">Manage your account security and active sessions.</p>
               </div>
               <p className="text-[14px] font-normal">Your account is protected </p>
-              <div className="space-y-3">
-                <div className="flex  items-center justify-between p-3 bg-[#252630] rounded-lg">
-                  <div className=" flex flex-row gap-2">
-                    <p className="font-medium text-sm px-2"><span className="text-green-500">
+              <div className="space-y-3 ">
+                <div className="flex justify-between p-3 bg-[#252630] rounded-lg">
+                  <div className=" flex flex-row gap-x-4 px-2">
+                    <p className="font-medium text-sm flex items-center gap-x-1 ">
+                      <span className="text-green-500">
                       <DoneIcon />
-                    </span> Password</p>
-                    <p className="font-medium text-sm ">
+                    </span>Password</p>
+                    <p className="font-medium text-sm flex items-center gap-x-1">
                       <span className="text-green-500">
                         <DoneIcon />
                       </span>
