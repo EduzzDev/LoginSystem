@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getNotifications, isRead } from "../services/api";
 import { NotificationContext } from "./NotificationContext";
 
 export function NotificationProvider({ children }) {
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
-  async function loadNotifications() {
+  const loadNotifications = useCallback(async () => {
     try {
       const data = await getNotifications();
       setNotifications(data);
@@ -14,11 +14,21 @@ export function NotificationProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  }
+  }, [])
 
   useEffect(() => {
+    const loadNotifications = async () => {
+      try {
+        const data = await getNotifications();
+        setNotifications(data);
+      } catch (err) {
+        console.error("Error retrieving notifications:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
     loadNotifications();
-  }, []);
+  }, [loadNotifications]);
 
   async function markAllNotificationsAsRead() {
     try {
