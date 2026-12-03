@@ -82,8 +82,20 @@ function NotificationBell() {
 
     const unreadCount = notifications.filter(item => item.is_read === 0);
 
-    const unreadFirstNotifications = 
-    [...notifications].sort((first, second) => first.is_read - second.is_read);
+    const unreadFirstNotifications = [...notifications].toSorted((first, second) => {
+        const unreadFirst = Number(first.is_read) - Number(second.is_read);
+        if (unreadFirst !== 0) return unreadFirst;
+
+        const firstTime = Date.parse(first.created_at);
+        const secondTime = Date.parse(second.created_at);
+        const firstHasDate = Number.isFinite(firstTime);
+        const secondHasDate = Number.isFinite(secondTime);
+
+        if (firstHasDate && secondHasDate && firstTime !== secondTime) {
+            return secondTime - firstTime;
+        }
+        return Number(second.id) - Number(first.id);
+    });
     const currentRead = 
     unreadFirstNotifications.filter((item) => item.is_read === 1)
     const unRead = 

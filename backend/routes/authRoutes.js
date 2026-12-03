@@ -423,16 +423,13 @@ router.post("/user/notifications", verificarAutenticacao, async (req, res) => {
   try {
     //dados da table notification
     const stmt = db.prepare(
-      "INSERT INTO notifications (user_id,title, message, type) VALUES(?,?,?,?)"
-    )
+      "INSERT INTO notifications (user_id, title, message, type, created_at) VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)"
+    );
     const result = stmt.run(userId, cleanTitle, cleanMessage, type);
-    res.status(201).json({
-      id: result.lastInsertRowid,
-      user_id: userId,
-      title: cleanTitle,
-      message: cleanMessage,
-      type
-    })
+    const notification = db.prepare(
+      "SELECT id, user_id, title, message, type, created_at, is_read FROM notifications WHERE id = ?"
+    ).get(result.lastInsertRowid);
+    res.status(201).json(notification);
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
@@ -443,7 +440,7 @@ router.get("/user/notifications/me", verificarAutenticacao, async (req, res) => 
 
   try {
     const stmt = db.prepare(
-      "SELECT id, user_id , title, message, type, created_at, is_read FROM notifications WHERE user_id = ? ORDER BY created_at DESC"
+      "SELECT id, user_id, title, message, type, created_at, is_read FROM notifications WHERE user_id = ? ORDER BY created_at DESC, id DESC"
     )
     const notifications = stmt.all(userId)
 
