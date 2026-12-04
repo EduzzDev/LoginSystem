@@ -70,10 +70,11 @@ O projeto está em desenvolvimento e serve também como base para evoluir uma ex
 - Gestão de tarefas com criação, edição, data, prioridade e conclusão, numa interface responsiva com ações de exclusão mais visíveis.
 - Persistência das tarefas no `localStorage` do navegador.
 - Consulta e edição do perfil, incluindo nome, cargo, email, password e imagem, com apresentação adaptada a diferentes ecrãs.
+- Upload de imagem de perfil limitado a 5 MB, com validação do formato declarado e do conteúdo real do ficheiro (PNG, JPEG, WebP ou GIF).
 - Página de segurança com estado da conta, sessões ativas, informação do dispositivo e histórico de atividade.
 - Revogação de sessões individuais, com atualização em tempo real através de Socket.IO.
 - Recuperação de password através de link enviado por EmailJS e token com validade de uma hora.
-- Central de notificações carregada pela API, com contador de não lidas, ação para marcar todas como lidas, grupo expansível para as lidas e datas formatadas conforme a localidade do navegador.
+- Central de notificações carregada pela API, ordenada da mais recente para a mais antiga, com contador de não lidas, ação para marcar todas como lidas, grupo expansível para as lidas e datas formatadas conforme a localidade do navegador.
 - Criação de notificações quando uma tarefa ultrapassa a data definida.
 - Central de ajuda com perguntas frequentes expansíveis e orientações passo a passo sobre a conta, tarefas e sessões.
 - Interface responsiva com navegação lateral em desktop e barra de navegação mobile.
