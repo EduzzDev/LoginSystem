@@ -10,7 +10,8 @@ import emailjs from "@emailjs/nodejs";
 import jwt from "jsonwebtoken";
 import verificarResetToken from "./verificarResetToken.js";
 import { getIO } from '../socket.js';
-import { error } from "node:console";
+import { fileTypeFromFile } from "file-type";
+
 
 const db = new Database(
   process.env.DATABASE_PATH || "LoginSystem.db"
@@ -74,7 +75,30 @@ const storage = multer.diskStorage({
   },
 });
 
-const upload = multer({ storage });
+const upload = multer({
+  storage,
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+    files: 1,
+  }
+});
+
+const uploadFoto = (req, res, next) => {
+  upload.single("foto")(req, res, (err) => {
+    if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
+      return res.status(413).json({
+        error: "IMAGE_TOO_LARGE",
+        message: "The image must be no larger than 5 MB.",
+      });
+    }
+
+    if (err) {
+      return res.status(400).json({ error: err.message });
+    }
+
+    next();
+  });
+};
 
 dotenv.config();
 
@@ -127,7 +151,7 @@ router.get("/user/me", verificarAutenticacao, (req, res) => {
   const user = stmt.get(req.userId);
 
   if (!user) {
-    return res.status(404).json({ error: "Usuário não encontrado." });
+    return res.status(404).json({ error: "User not found." });
   }
   const stmtSessions = db.prepare("SELECT jti, created_at, device_info, ip_address FROM sessions WHERE user_id = ?")
   const activeSessions = stmtSessions.all(req.userId);
@@ -147,7 +171,7 @@ router.get("/user/me", verificarAutenticacao, (req, res) => {
   });
 });
 
-router.put("/user/update-profile", verificarAutenticacao, upload.single("foto"),
+router.put("/user/update-profile", verificarAutenticacao, uploadFoto,
   async (req, res) => {
     const { name, email, cargo, newPassword, currentPassword } = req.body || {};
     const userId = req.userId;
@@ -229,35 +253,68 @@ router.put("/user/update-profile", verificarAutenticacao, upload.single("foto"),
           .status(401)
           .json({ error: "The current password is incorrect." });
       }
-      const relativeUrlImg = req.file
-        ? `/uploads/${req.file.filename}`
-        : user.urlImg || "";
+      //tipo de imagens
+      const extensions = {
+        "image/png": ".png",
+        "image/jpeg": ".jpeg",
+        "image/webp": ".webp",
+        "image/gif": ".gif",
+      };
+      //validações
+      if (req.file) {
+        if (!extensions[req.file.mimetype]) {
+          return res.status(400).json({
+            error: "Invalid file type.",
+          });
+        }
+        //detectando o Type usando fileTypeFromFile 
+        const detectedType = await fileTypeFromFile(req.file.path);
+        //criando como será salvo no banco
+        const filename = `${crypto.randomUUID()}${extensions[req.file.mimetype]}`
+        //renomeando o arquivo salvo no multer
+        await fs.promises.rename(req.file.path, `uploads/${filename}`)
+        //criando o modelo da url da imagem
+        const relativeUrlImg = filename
+          ? `/uploads/${filename}`
+          : user.urlImg || "";
 
-      const urlImg = relativeUrlImg
-        ? `${getBackendBaseUrl(req)}/${relativeUrlImg.replace(/^\/+/, "")}`
-        : "";
+        //montando a url
+        const urlImg = relativeUrlImg
+          ? `${getBackendBaseUrl(req)}/${relativeUrlImg.replace(/^\/+/, "")}`
+          : "";
+        // detectando se de fato a imagem não é diferente do mimetype
+        if (!detectedType ||
+          detectedType.mime !== req.file.mimetype ||
+          !extensions[detectedType.mime]) {
+          //deletando a imagem
+          await fs.unlink(req.file.path);
+          return res.status(400).json({
+            error: "File content does not match its MIME type.",
+          })
+        }
+        const updateStmt = db.prepare(
+          `UPDATE usuarios set nome = ?, email = ?, cargo = ?, senha = ?, urlImg = ? WHERE id = ?`,
+        );
+        const result = updateStmt.run(
+          name,
+          emailNormalizado,
+          cargo,
+          hashedPassword,
+          relativeUrlImg,
+          userId,
+        );
+        if (result.changes === 0) {
+          return res.status(404).json({ error: "User not found." });
+        }
+        return res.json({
+          message: "Profile successfully updated!",
+          name,
+          email: emailNormalizado,
+          urlImg,
+          isPasswordValid,
+        });
 
-      const updateStmt = db.prepare(
-        `UPDATE usuarios set nome = ?, email = ?, cargo = ?, senha = ?, urlImg = ? WHERE id = ?`,
-      );
-      const result = updateStmt.run(
-        name,
-        emailNormalizado,
-        cargo,
-        hashedPassword,
-        relativeUrlImg,
-        userId,
-      );
-      if (result.changes === 0) {
-        return res.status(404).json({ error: "User not found." });
       }
-      return res.json({
-        message: "Profile successfully updated!",
-        name,
-        email: emailNormalizado,
-        urlImg,
-        isPasswordValid,
-      });
     } catch (error) {
       console.error(error);
       return res
