@@ -11,6 +11,7 @@ import jwt from "jsonwebtoken";
 import verificarResetToken from "./verificarResetToken.js";
 import { getIO } from '../socket.js';
 import { fileTypeFromFile } from "file-type";
+import sharp from "sharp";
 
 
 const db = new Database(
