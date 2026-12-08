@@ -168,14 +168,16 @@ function Dashboard() {
           </div>
         </nav>
         <main className="ml-65 2xl:ml-100 w-[calc(100%-16.25rem)] 2xl:w-[calc(100%-25rem)]
-           min-w-0 min-h-[calc(100dvh-4.5rem)] flex flex-col gap-y-6 justify-start relative py-8 top-10 mt-4 2xl:top-14 2xl:py-10  pl-10 pr-4  ">
+           min-w-0 min-h-[calc(100dvh-4.5rem)] flex flex-col 
+           gap-y-6 justify-start relative 
+           py-8 top-10 mt-4 2xl:top-14 2xl:py-10  pl-10 pr-4  ">
           <article className=" w-full max-w-155.5 flex flex-row
            shrink  shadow-lg shadow-black
            2xl:h-70 h-65 bg-[#1B1D20] 
-          p-2.5 rounded-2xl gap-x-4">
+          p-2.5 rounded-2xl gap-x-8">
             <img
               src={imgUser || userImg}
-              className=" w-21.5 h-21.5  rounded-4xl relative "
+              className=" w-21.5 h-22.5 rounded-4xl relative  translate-x-2"
               alt="profile picture"
             />
             <div className="flex flex-col gap-y-1.5 ">
@@ -194,9 +196,9 @@ function Dashboard() {
                 and <br />
                 key security details
               </p>
-              <div className="max-h-25 flex 
+              <div className=" max-h-25 flex -translate-x-1/6
               flex-row justify-between gap-4
-               text-center -translate-x-24 shrink ">
+               text-center shrink ">
                 <InfoCard
                   className="  2xl:w-45 p-1.5 rounded-2xl mt-4 flex flex-row items-center gap-2.5 bg-[#292B30] py-3 "
                   textClassName="text-fluid-sm text-[#A5A8B5] flex flex-col font-medium "
