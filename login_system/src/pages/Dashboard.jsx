@@ -174,7 +174,7 @@ function Dashboard() {
           <article className=" w-full max-w-155.5 flex flex-row
            shrink  shadow-lg shadow-black
            2xl:h-70 h-65 bg-[#1B1D20] 
-          p-2.5 rounded-2xl gap-x-8">
+          p-2.5 rounded-2xl gap-x-6">
             <img
               src={imgUser || userImg}
               className=" w-21.5 h-22.5 rounded-4xl relative  translate-x-2"
@@ -197,7 +197,7 @@ function Dashboard() {
                 key security details
               </p>
               <div className=" max-h-25 flex -translate-x-1/6
-              flex-row justify-between gap-4
+              flex-row justify-between gap-2.5
                text-center shrink ">
                 <InfoCard
                   className="  2xl:w-45 p-1.5 rounded-2xl mt-4 flex flex-row items-center gap-2.5 bg-[#292B30] py-3 "

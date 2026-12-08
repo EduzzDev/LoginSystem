@@ -12,7 +12,9 @@ import verificarResetToken from "./verificarResetToken.js";
 import { getIO } from '../socket.js';
 import { fileTypeFromFile } from "file-type";
 import sharp from "sharp";
-
+import os from "node:os";
+import path from "node:path";
+import crypto from "node:crypto";
 
 const db = new Database(
   process.env.DATABASE_PATH || "LoginSystem.db"
@@ -79,7 +81,7 @@ const storage = multer.diskStorage({
 const upload = multer({
   storage,
   limits: {
-    fileSize: 5 * 1024 * 1024,
+    fileSize: 10 * 1024 * 1024,
     files: 1,
   }
 });
@@ -89,7 +91,7 @@ const uploadFoto = (req, res, next) => {
     if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
       return res.status(413).json({
         error: "IMAGE_TOO_LARGE",
-        message: "The image must be no larger than 5 MB.",
+        message: "The image must be no larger than 10 MB.",
       });
     }
 
@@ -263,6 +265,10 @@ router.put("/user/update-profile", verificarAutenticacao, uploadFoto,
       };
       //validações
       if (req.file) {
+        const finalPath = path.join(
+          os.tmpdir(),
+          `${crypto.randomUUID()}.webp`
+        );
         if (!extensions[req.file.mimetype]) {
           return res.status(400).json({
             error: "Invalid file type.",
@@ -270,29 +276,43 @@ router.put("/user/update-profile", verificarAutenticacao, uploadFoto,
         }
         //detectando o Type usando fileTypeFromFile 
         const detectedType = await fileTypeFromFile(req.file.path);
-        //criando como será salvo no banco
-        const filename = `${crypto.randomUUID()}${extensions[req.file.mimetype]}`
-        //renomeando o arquivo salvo no multer
-        await fs.promises.rename(req.file.path, `uploads/${filename}`)
-        //criando o modelo da url da imagem
-        const relativeUrlImg = filename
-          ? `/uploads/${filename}`
-          : user.urlImg || "";
 
-        //montando a url
-        const urlImg = relativeUrlImg
-          ? `${getBackendBaseUrl(req)}/${relativeUrlImg.replace(/^\/+/, "")}`
-          : "";
         // detectando se de fato a imagem não é diferente do mimetype
         if (!detectedType ||
           detectedType.mime !== req.file.mimetype ||
           !extensions[detectedType.mime]) {
           //deletando a imagem
-          await fs.unlink(req.file.path);
+          await fs.promises.unlink(req.file.path);
           return res.status(400).json({
             error: "File content does not match its MIME type.",
           })
         }
+        const imageBuffer = await fs.promises.readFile(req.file.path);
+        await sharp(imageBuffer, {
+          animated: true,
+        })
+          .resize({
+            width: 512,
+            height: 512,
+            fit: "inside",
+            withoutEnlargement: true,
+          })
+          .webp({ quality: 80 })
+          .toFile(finalPath);
+
+        //criando como será salvo no banco
+        const filename = `${crypto.randomUUID()}.webp`
+        await fs.promises.unlink(req.file.path);
+        //renomeando o arquivo salvo no multer
+        await fs.promises.rename(finalPath, `uploads/${filename}`)
+        //criando o modelo da url da imagem
+        const relativeUrlImg = `/uploads/${filename}`;
+
+        //montando a url
+        const urlImg = relativeUrlImg
+          ? `${getBackendBaseUrl(req)}/${relativeUrlImg.replace(/^\/+/, "")}`
+          : "";
+
         const updateStmt = db.prepare(
           `UPDATE usuarios set nome = ?, email = ?, cargo = ?, senha = ?, urlImg = ? WHERE id = ?`,
         );
