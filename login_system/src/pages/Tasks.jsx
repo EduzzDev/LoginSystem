@@ -544,7 +544,7 @@ function Tasks() {
             pt-5 mt-8 relative text-xl overflow-x-auto"
           >
             <div
-              className="w-full  max-[640px]:max-w-xs sm:max-w-3xl relative mx-auto pt-2 pb-5 px-4 bg-[#494e57] 
+              className="w-full  max-sm:max-w-xs sm:max-w-3xl relative mx-auto pt-2 pb-5 px-4 bg-[#494e57] 
               rounded-2xl mb-[calc(80px+24px+env(safe-area-inset-bottom))]"
             >
               <div

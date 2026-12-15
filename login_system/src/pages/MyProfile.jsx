@@ -500,7 +500,7 @@ function MyProfile() {
                 </SectionTitle>
                 <SectionTitle className=" text-white text-lg">
                   Email: <span className="text-gray-400 text-lg pr-1">
-                    {showEmail ? <span className="-tracking-tighter">••••••••••••••••••••••••</span> : profile.email}</span>
+                    {showEmail ? <span className="tracking-wider">••••••••••••••••••••••••</span> : profile.email}</span>
                   <span
                     onClick={() => SetShowEmail(!showEmail)}
                     className="text-gray-400 cursor-pointer">
@@ -511,7 +511,7 @@ function MyProfile() {
                 </SectionTitle>
                 <SectionTitle className="text-white flex items-center gap-2">
                   Password:
-                  <span className=" text-gray-400 -tracking-tighter text-xl">••••••••</span>
+                  <span className=" text-gray-400 tracking-wider text-xl">••••••••</span>
                 </SectionTitle>
               </div>
               <div className="w-full flex justify-end items-baseline text-white ">
@@ -866,7 +866,7 @@ function MyProfile() {
                 </SectionTitle>
                 <SectionTitle className="text-white justify-center">
                   Email: <span className="text-gray-400 text-lg pr-1">
-                    {showEmail ? <span className="-tracking-tighter">•••••••••••</span> : profile.email}</span>
+                    {showEmail ? <span className="tracking-wider">•••••••••••</span> : profile.email}</span>
                   <span
                     onClick={() => SetShowEmail(!showEmail)}
                     className="text-gray-400 cursor-pointer">
@@ -877,7 +877,7 @@ function MyProfile() {
                 </SectionTitle>
                 <SectionTitle className="text-white flex items-center gap-2">
                   Password:
-                  <span className=" text-gray-400 -tracking-tighter text-xl">••••••••</span>
+                  <span className=" text-gray-400 tracking-wider text-xl">••••••••</span>
                 </SectionTitle>
               </div>
               <div className="w-full flex justify-center items-baseline text-white ">

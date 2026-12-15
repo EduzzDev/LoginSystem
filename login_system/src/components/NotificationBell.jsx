@@ -108,7 +108,7 @@ function NotificationBell() {
                 aria-label={`Notificações: ${unreadCount.length}`}
                 aria-expanded={isOpen}
                 className="relative z-10 flex h-10 w-10 2xl:w-14.5 2xl:h-14.5 items-center justify-center rounded-xl text-gray-400
-                 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-none 
+                 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-none  
                  e focus-visible:ring-2 focus-visible:ring-indigo-400">
                 <Bell className="h-5 w-5 lg:w-6.5 lg:h-6.5 2xl:w-12.5 2xl:h-12.5 " />
                 {unreadCount.length > 0 && (

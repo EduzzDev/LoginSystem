@@ -256,7 +256,7 @@ router.put("/user/update-profile", verificarAutenticacao, uploadFoto,
           .status(401)
           .json({ error: "The current password is incorrect." });
       }
-      //tipo de imagens
+      //tipo de extensões
       const extensions = {
         "image/png": ".png",
         "image/jpeg": ".jpeg",
@@ -269,6 +269,7 @@ router.put("/user/update-profile", verificarAutenticacao, uploadFoto,
           os.tmpdir(),
           `${crypto.randomUUID()}.webp`
         );
+        //valida a extensão do arquivo
         if (!extensions[req.file.mimetype]) {
           return res.status(400).json({
             error: "Invalid file type.",
