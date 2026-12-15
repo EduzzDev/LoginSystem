@@ -1,0 +1,112 @@
+
+stages:
+  - validate
+  - test
+  - security
+  - build
+  - deploy
+
+image: node:22-bookworm-slim
+
+# FRONTEND
+lint_frontend:
+  stage: validate
+  cache:
+    key:
+      files:
+        - login_system/pnpm-lock.yaml
+    paths:
+      - login_system/.pnpm-store/
+  script:
+    - cd  login_system
+    - corepack enable
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+    - pnpm lint
+
+# BACKEND
+lint_backend:
+  stage: validate
+  cache:
+    key:
+      files:
+        - backend/pnpm-lock.yaml
+    paths:
+      - backend/.pnpm-store/
+  script:
+    - cd backend
+    - corepack enable
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+    - pnpm lint
+
+# TESTS FRONTEND
+test_frontend:
+  stage: test
+  cache:
+    key:
+      files:
+        - login_system/pnpm-lock.yaml
+    paths:
+      - login_system/.pnpm-store/
+  script:
+    - cd login_system
+    - corepack enable
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+    - pnpm test
+
+# TESTS BACKEND
+test_backend:
+  stage: test
+  cache:
+    key:
+      files:
+        - backend/pnpm-lock.yaml
+    paths:
+      - backend/.pnpm-store/
+  script:
+    - cd backend
+    - corepack enable
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+    - pnpm test
+
+# SECURITY FRONTEND
+audit_frontend:
+  stage: security
+  script:
+    - cd login_system
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - pnpm audit --audit-level high
+
+# SECURITY BACKEND
+audit_backend:
+  stage: security
+  script:
+    - cd backend
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - pnpm audit --audit-level high
+
+# BUILD FRONTEND
+build_frontend:
+  stage: build
+  script:
+    - cd login_system
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - pnpm build
+
+# DEPLOY
+deploy_vercel:
+  stage: deploy
+  image: node:22-bookworm-slim
+  only:
+    - main
+  script:
+    - npm install -g vercel
+    - vercel pull --yes --environment=production --token=$VERCEL_TOKEN
+    - vercel build --prod --token=$VERCEL_TOKEN
+    - vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN

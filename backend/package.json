@@ -5,9 +5,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test",
+    "lint": "node --check server.js && node --check socket.js && node --check routes/*.js && node --check registerValidation.js"
   },
   "keywords": [],
   "author": "",
@@ -34,8 +35,8 @@
   },
   "pnpm": {
     "overrides": {
-      "engine.io": "6.6.12",
-      "ws": "8.23.0"
+      "ws": "8.23.0",
+      "engine.io@<6.6.13": ">=6.6.13"
     }
   }
 }

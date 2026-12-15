@@ -11,6 +11,7 @@ import crypto from 'crypto';
 import { createServer } from 'http';
 import { initSocket } from './socket.js';
 import { rateLimit } from 'express-rate-limit'
+import { validateRegistrationEmail } from "backend/test/registerValidation.js";
 
 dotenv.config();
 
@@ -147,20 +148,9 @@ app.post("/register", registerLimiter, async (req, res) => {
   try {
     const { nome, email, senha } = req.body;
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    //validação email
-    if (!email) {
-      return res.status(400).json({ error: "Email required" });
-    }
-    if (email.length > 254) {
-      return res.status(400).json({ error: "Email too big" });
-    }
-    if (email.length < 5) {
-      return res.status(400).json({ error: "Email too short" });
-    }
-    if (!emailRegex.test(email)) {
-      return res.status(400).json({ error: "Invalid Email" });
+    const emailError = validateRegistrationEmail(email);
+    if (emailError) {
+      return res.status(400).json({ error: emailError });
     }
     // verificar se email já existe
     const emailNormalizado = email.toLowerCase().trim();
