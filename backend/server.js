@@ -11,7 +11,7 @@ import crypto from 'crypto';
 import { createServer } from 'http';
 import { initSocket } from './socket.js';
 import { rateLimit } from 'express-rate-limit'
-import { validateRegistrationEmail } from "backend/test/registerValidation.js";
+import { validateRegistrationEmail } from "./test/registerValidation.js";
 
 dotenv.config();
 
