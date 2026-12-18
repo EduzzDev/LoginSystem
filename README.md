@@ -171,6 +171,7 @@ pnpm dev       # inicia o servidor Vite
 pnpm build     # gera a versão de produção
 pnpm preview   # pré-visualiza o build de produção
 pnpm lint      # executa o ESLint
+pnpm test      # executa os testes automatizados com Vitest
 ```
 
 No backend:
@@ -178,7 +179,13 @@ No backend:
 ```bash
 pnpm dev       # inicia a API com Node.js
 pnpm start     # inicia a API
+pnpm lint      # verifica a sintaxe dos ficheiros do backend
+pnpm test      # executa os testes automatizados com node:test
 ```
+
+### Integração contínua
+
+O workflow do GitHub Actions é executado em `push` e `pull request` para a branch `main`. Verifica o lint e os testes do frontend e do backend, executa a auditoria de dependências e cria o build de produção do frontend.
 
 ### Executar com Docker Compose
 
