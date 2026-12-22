@@ -27,11 +27,13 @@ import NotificationBell from "../components/NotificationBell";
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import MonitorIcon from '@mui/icons-material/Monitor';
 import RecentNotifications from "../components/RecentNotifications";
+import ActivityHistoryDialog from "../components/ActivityHistoryDialog";
 
 function Dashboard() {
   const navigate = useNavigate();
   const { user, timeLogged, imgUser, created_at, UserProfile, userInfo } = useContext(AuthContext);
-  const [moreOpen, setMoreOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [activityHistoryOpen, setActivityHistoryOpen] = useState(false);
 
 
   useEffect(() => {
@@ -259,7 +261,9 @@ function Dashboard() {
                   Recent account activity
                 </h1>
               </div>
-              <button type="button" className="flex w-24
+              <button onClick={() =>
+                setActivityHistoryOpen(!activityHistoryOpen)}
+                type="button" className="flex w-24
               justify-end text-fluid-sm items-center cursor-pointer
               p-1.5 mr-2 right-2 relative text-[#A78BFA] 
               gap-x-1 tracking-wide font-medium hover:text-[#C0B5FF]">
@@ -269,8 +273,11 @@ function Dashboard() {
             </div>
             <hr className=" text-[#2D3035]" />
             <RecentNotifications />
-
           </section>
+          <ActivityHistoryDialog
+            open={activityHistoryOpen}
+            onOpenChange={setActivityHistoryOpen}
+          />
         </main>
       </div>
       {/* menu MOBILE*/}
@@ -402,10 +409,12 @@ function Dashboard() {
                   Recent account activity
                 </h1>
               </div>
-              <button type="button" className="flex w-14 min-[380px]:w-24
-              justify-end text-fluid-sm items-center cursor-pointer
-               sm:mr-2 sm:right-2 relative text-[#A78BFA] 
-              sm:gap-x-1 tracking-wide font-medium hover:text-[#C0B5FF]">
+              <button
+                onClick={() => setActivityHistoryOpen(!activityHistoryOpen)}
+                type="button" className="flex w-14 min-[380px]:w-24
+                 justify-end text-fluid-sm items-center cursor-pointer
+                 sm:mr-2 sm:right-2 relative text-[#A78BFA] 
+                 sm:gap-x-1 tracking-wide font-medium hover:text-[#C0B5FF]">
                 <span className="hidden min-[380px]:flex">View All</span>
                 <ChevronRight className="w-6 h-6" />
               </button>
