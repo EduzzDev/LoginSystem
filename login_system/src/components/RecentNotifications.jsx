@@ -99,7 +99,7 @@ function RecentNotifications() {
                             {formatDate(item.created_at)}
                         </time>
                     </div>
-                    <h3 className={`justify-self-end whitespace-nowrap rounded-xl h-7 
+                    <h3 className={`justify-self-end whitespace-nowrap rounded-xl h-7 w-20 flex justify-center items-center
                      sm:px-2 py-0.5 px-1 text-xs md:text-[14px] tracking-wide md:tracking-widest
                      font-medium ${style.color} ${style.background}`}>
                         {style.label}
