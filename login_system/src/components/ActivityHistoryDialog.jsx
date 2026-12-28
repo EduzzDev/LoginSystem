@@ -36,14 +36,20 @@ function ActivityHistoryDialog({ open, onOpenChange }) {
                         </button>
                         <div className="flex gap-2">
                             <button
-                                type="button"
+                                type="button" className="border border-[#454B56]
+                                 disabled:text-[#555B65] hover:bg-[#30243B] hover:border-[#9D00FF]
+                                  rounded-lg p-0.5 bg-[#1B1E23]  active:bg-[#9D00FF] active:scale-95
+                                  cursor-pointer"
                                 onClick={() =>
                                     setPage((currentPage) => Math.max(1, currentPage - 1))}
                                 disabled={page === 1}>
                                 <ChevronLeft />
                             </button>
-                            <button type="button" onClick={() =>
-                                setPage((currentPage) => Math.min(pageCount, currentPage + 1))}
+                            <button type="button" className=" border border-[#454B56] 
+                             disabled:bg-[#202329] bg-[#1B1E23]
+                            disabled:text-[#555B65] rounded-lg p-0.5 cursor-pointer 
+                             hover:bg-[#30243B] hover:border-[#9D00FF] active:bg-[#9D00FF] active:scale-95"
+                                onClick={() => setPage((currentPage) => Math.min(pageCount, currentPage + 1))}
                                 disabled={page === pageCount}>
                                 <ChevronRight />
                             </button>
@@ -51,12 +57,14 @@ function ActivityHistoryDialog({ open, onOpenChange }) {
                     </div>
                 </div>
                 <DialogCloser asChild>
-                    <button type="button" className="w-20 mt-4 rounded-md border border-gray-700 px-3 py-2 flex justify-end">
+                    <button type="button" className="w-20 mt-4 rounded-md
+                     border border-gray-700 px-3 py-2 flex justify-end
+                     cursor-pointer">
                         Closer
                     </button>
                 </DialogCloser>
             </DialogContent>
-        </Dialog>
+        </Dialog >
     )
 
 };
