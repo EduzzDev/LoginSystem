@@ -46,21 +46,23 @@ function RecentActivities({ activities, loading, page, pageSize }) {
         const NotificationIcon = style.icon;
         return (
             <>
-                <article className="grid w-68 sm:w-75 min-w-0 grid-cols-[minmax(0,1fr)_2rem] items-center p-1">
-                    <div className="flex min-w-0 items-center gap-4 ">
+                <article className="flex w-full min-w-0 items-center gap-2 p-0.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-x-2 border border-gray-500 p-0.5 rounded-2xl">
                         <NotificationIcon
-                            className={`${style.color} h-7 w-7 shrink-0`}
+                            className={`${style.color} h-8 w-8 shrink-0 ml-2`}
                             aria-hidden="true"
                         />
 
-                        <h3 className="min-w-0 truncate text-white text-fluid-nav font-medium">
+                        <h3 className="min-w-0 truncate
+                         text-white text-fluid-title font-medium ">
                             {item.title}
                         </h3>
                     </div>
 
                     <span
-                        className={`flex h-7 w-20 shrink-0 items-center justify-center 
-                            rounded-xl px-2 text-xs font-medium ${style.color} ${style.background}`}
+                        className={`flex h-7 w-18 shrink-0 
+                            items-center justify-center rounded-xl text-xs
+                             font-medium ${style.color} ${style.background}`}
                     >
                         {style.label}
                     </span>

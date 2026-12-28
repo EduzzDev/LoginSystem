@@ -88,7 +88,8 @@ function RecentNotifications() {
             text-fluid-base w-full " key={item.id}>
                 <div className="grid grid-cols-[minmax(0,1fr)_auto_auto]
                  md:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)_auto]
-                 items-center gap-x-1 gap-y-2 p-2 min-[380px]:p-3 min-[370px]:gap-4 md:p-2.5 lg:p-4
+                 items-center gap-x-1 gap-y-2 p-2 min-[380px]:p-3 
+                 min-[370px]:gap-4 md:p-2.5 lg:p-4
                  lg:pl-3 lg:ml-4 text-fluid-base">
                     <div className="flex min-w-0 items-center gap-x-2">
                         <NotificationIcon className={`${style.color} w-10 md:w-15 shrink-0`} size={28} />
