@@ -12,8 +12,8 @@ const notificationModel = {
         color: "text-red-400",
         background: "bg-red-500/10",
     },
-    task: {
-        label: "Expired task",
+    tasks: {
+        label: "Expired",
         icon: ClipboardList,
         color: "text-blue-400",
         background: "bg-blue-500/10",
@@ -93,7 +93,7 @@ function RecentNotifications() {
                  lg:pl-3 lg:ml-4 text-fluid-base">
                     <div className="flex min-w-0 items-center gap-x-2">
                         <NotificationIcon className={`${style.color} w-10 md:w-15 shrink-0`} size={28} />
-                        <h3 className="min-w-0 truncate text-white text-fluid-nav font-medium sm:tracking-wider">{item.title}</h3>
+                        <h3 className="min-w-0 truncate text-white text-fluid-nav  text-overflow: ellipsis font-medium sm:tracking-wider">{item.title}</h3>
                     </div>
                     <div className="flex justify-end md:justify-start">
                         <time className="whitespace-nowrap text-[#A5A8B5] text-xs md:text-fluid-base font-medium sm:tracking-wider" dateTime={item.created_at}>

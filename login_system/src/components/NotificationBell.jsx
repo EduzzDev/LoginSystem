@@ -12,8 +12,8 @@ const notificationModel = {
         color: "text-red-400",
         background: "bg-red-500/10",
     },
-    task: {
-        label: "Expired task",
+    tasks: {
+        label: "Expired",
         icon: ClipboardList,
         color: "text-blue-400",
         background: "bg-blue-500/10",

@@ -7,11 +7,11 @@ const notificationModel = {
     security: {
         label: "Security",
         icon: ShieldAlert,
-        color: "text-red-400",
-        background: "bg-red-500/10",
+        color: "text-[#FF6677]",
+        background: "bg-[#351F25]",
     },
-    task: {
-        label: "Expired task",
+    tasks: {
+        label: "Expired",
         icon: ClipboardList,
         color: "text-blue-400",
         background: "bg-blue-500/10",
@@ -19,8 +19,8 @@ const notificationModel = {
     system: {
         label: "System",
         icon: Info,
-        color: "text-amber-400",
-        background: "bg-amber-500/10",
+        color: "text-[#FFB800]",
+        background: "bg-[#332B19]",
     }
 }
 function RecentActivities({ activities, loading, page, pageSize }) {
@@ -47,14 +47,15 @@ function RecentActivities({ activities, loading, page, pageSize }) {
         return (
             <>
                 <article className="flex w-full min-w-0 items-center gap-2 p-0.5">
-                    <div className="flex min-w-0 flex-1 items-center gap-x-2 border border-gray-500 p-0.5 rounded-2xl">
+                    <div className="flex min-w-0 flex-1 items-center gap-x-2 border
+                     border-gray-500 p-1 rounded-2xl">
                         <NotificationIcon
                             className={`${style.color} h-8 w-8 shrink-0 ml-2`}
                             aria-hidden="true"
                         />
 
                         <h3 className="min-w-0 truncate
-                         text-white text-fluid-title font-medium ">
+                         text-white text-fluid-nav font-medium ">
                             {item.title}
                         </h3>
                     </div>

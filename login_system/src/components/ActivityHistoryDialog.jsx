@@ -26,20 +26,20 @@ function ActivityHistoryDialog({ open, onOpenChange }) {
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search activities..."
                 />
-                <div className="flex flex-col gap-0.5 mt-2">
+                <div className="flex flex-col gap-1 mt-2">
                     <h1 className="mt-2">Recent activities</h1>
                     <span className="mt-2">Filtered results</span>
                     <RecentActivities activities={notifications} loading={loading} page={page} pageSize={pageSize} />
-                    <div className="mt-4 flex items-center justify-between">
-                        <button className="text-sm text-gray-400" type="button">
-                            Page {page} of {pageCount}
-                        </button>
+                    <div className="mt-4 flex items-center justify-end">
                         <div className="flex gap-2">
+                            <button className="text-sm text-gray-400" type="button flex">
+                                Page {page} of {pageCount}
+                            </button>
                             <button
                                 type="button" className="border border-[#454B56]
                                  disabled:text-[#555B65] hover:bg-[#30243B] hover:border-[#9D00FF]
                                   rounded-lg p-0.5 bg-[#1B1E23]  active:bg-[#9D00FF] active:scale-95
-                                  cursor-pointer"
+                                  cursor-pointer focus:bg-[#9D00FF]"
                                 onClick={() =>
                                     setPage((currentPage) => Math.max(1, currentPage - 1))}
                                 disabled={page === 1}>
@@ -48,7 +48,8 @@ function ActivityHistoryDialog({ open, onOpenChange }) {
                             <button type="button" className=" border border-[#454B56] 
                              disabled:bg-[#202329] bg-[#1B1E23]
                             disabled:text-[#555B65] rounded-lg p-0.5 cursor-pointer 
-                             hover:bg-[#30243B] hover:border-[#9D00FF] active:bg-[#9D00FF] active:scale-95"
+                             hover:bg-[#30243B] hover:border-[#9D00FF] active:bg-[#9D00FF] active:scale-95
+                              focus:bg-[#9D00FF]"
                                 onClick={() => setPage((currentPage) => Math.min(pageCount, currentPage + 1))}
                                 disabled={page === pageCount}>
                                 <ChevronRight />
@@ -57,8 +58,8 @@ function ActivityHistoryDialog({ open, onOpenChange }) {
                     </div>
                 </div>
                 <DialogCloser asChild>
-                    <button type="button" className="w-20 mt-4 rounded-md
-                     border border-gray-700 px-3 py-2 flex justify-end
+                    <button type="button" className="w-20 mt-4 rounded-lg
+                     border border-gray-700 px-3 py-2 flex justify-center hover:border-[#9D00FF] bg-[#1B1E23]
                      cursor-pointer">
                         Closer
                     </button>
