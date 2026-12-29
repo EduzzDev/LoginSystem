@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogTitle, DialogCloser }
 import { useState } from "react";
 import RecentActivities from "./RecentActivities";
 import { useNotifications } from "../context/useNotifications";
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, X } from "lucide-react"
 
 function ActivityHistoryDialog({ open, onOpenChange }) {
     const [search, setSearch] = useState("");
@@ -14,13 +14,25 @@ function ActivityHistoryDialog({ open, onOpenChange }) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent>
-                <DialogTitle>
-                    Activity History
-                </DialogTitle>
+                <div className="flex items-center justify-between gap-2">
+                    <DialogTitle>
+                        <h1 className="text-xl font-bold tracking-wider">Activity History</h1>
+                    </DialogTitle>
+                    <DialogCloser asChild>
+                        <button aria-label="Close" type="button" className="w-8 h-8 rounded-lg text-red-600
+                               py-1 flex justify-center
+                               hover:bg-[#30243B] bg-gray-700 border border-gray-700
+                             cursor-pointer">
+                            <X />
+                        </button>
+                    </DialogCloser>
+                </div>
 
-                <p className="text-gray-500 mt-2 text-sm">
+                <p className="text-gray-500 mt-2 text-md font-medium tracking-wider">
                     Check your activity
                 </p>
+
+
                 <input type="search" value={search} className="z-50 w-full min-w-0 text-gray-300 p-2 
                 border border-gray-500 px-4 bg-transparent mr-2 rounded-2xl mt-2"
                     onChange={(e) => setSearch(e.target.value)}
@@ -57,13 +69,6 @@ function ActivityHistoryDialog({ open, onOpenChange }) {
                         </div>
                     </div>
                 </div>
-                <DialogCloser asChild>
-                    <button type="button" className="w-20 mt-4 rounded-lg
-                     border border-gray-700 px-3 py-2 flex justify-center hover:border-[#9D00FF] bg-[#1B1E23]
-                     cursor-pointer">
-                        Closer
-                    </button>
-                </DialogCloser>
             </DialogContent>
         </Dialog >
     )

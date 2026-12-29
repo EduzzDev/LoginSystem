@@ -50,7 +50,7 @@ function RecentActivities({ activities, loading, page, pageSize }) {
                     <div className="flex min-w-0 flex-1 items-center gap-x-2 border
                      border-gray-500 p-1 rounded-2xl">
                         <NotificationIcon
-                            className={`${style.color} h-8 w-8 shrink-0 ml-2`}
+                            className={`${style.color} h-6 w-6 shrink-0 ml-2`}
                             aria-hidden="true"
                         />
 
